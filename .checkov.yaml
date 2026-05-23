@@ -1,0 +1,12 @@
+framework:
+  - terraform
+
+skip-check:
+  # CKV2_AWS_38: Route 53 zone DNSSEC.
+  # Out of scope for v1.0 — consumers can enable DNSSEC on the produced zone if needed.
+  - CKV2_AWS_38
+  # CKV2_AWS_39: Route 53 zone query logging.
+  # Out of scope for the zones module; query logging belongs in a separate observability module.
+  - CKV2_AWS_39
+
+soft-fail: false
